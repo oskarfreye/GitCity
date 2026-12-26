@@ -143,6 +143,7 @@ export default function App() {
           <meta property="og:title" content="GitCity — Your GitHub Contributions as a 3D City" />
           <meta property="og:description"
             content="Transform your GitHub commit history into a stunning isometric city skyline. Every day you code, a building grows. Free embed for your README or portfolio." />
+          <link rel="canonical" href="https://gitcity.draht.dev/" />
           <meta property="og:url" content="https://gitcity.draht.dev/" />
           <meta name="twitter:title" content="GitCity — GitHub Contributions as a 3D City" />
           <meta name="twitter:description"
