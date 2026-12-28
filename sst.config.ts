@@ -59,8 +59,8 @@ export default $config({
         command: "npm run build",
         output: "dist",
       },
+      // No `errorPage`: with it, SST answers 403 for profile pages such as /torvalds instead of index.html.
       router: { instance: router },
-      errorPage: "/index.html",
     });
 
     return {
