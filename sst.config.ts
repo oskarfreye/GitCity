@@ -42,22 +42,25 @@ export default $config({
       ? { name: "gitcity.draht.dev" }
       : undefined;
 
-    const router = new sst.aws.Router("Router", {
-      domain,
-      routes: {
-        "/api/contributions/*": contributions.url,
-        "/api/og/*": og.url,
-        "/api/svg": svg.url,
-      },
-    });
+    const router = new sst.aws.Router("Router", { domain });
+
+    // A Router with inline `routes` cannot also serve the static site, so SST refuses to deploy it.
+    for (const [path, url] of [
+      ["/api/contributions", contributions.url],
+      ["/api/og", og.url],
+      ["/api/svg", svg.url],
+    ] as const) {
+      router.route(path, url);
+      router.route(`${path}/*`, url);
+    }
 
     new sst.aws.StaticSite("Web", {
       build: {
         command: "npm run build",
         output: "dist",
       },
+      // No `errorPage`: with it, SST answers 403 for profile pages such as /torvalds instead of index.html.
       router: { instance: router },
-      errorPage: "/index.html",
     });
 
     return {
